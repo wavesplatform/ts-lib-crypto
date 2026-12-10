@@ -7,19 +7,19 @@ export default defineConfig({
     alias: [
       {
         find: '@noble/curves/bls12-381',
-        replacement: path.resolve(__dirname, 'node_modules/@noble/curves/bls12-381.js'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules/@noble/curves/bls12-381.js'),
       },
       {
         find: '@noble/hashes/hkdf',
-        replacement: path.resolve(__dirname, 'node_modules/@noble/hashes/hkdf.js'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules/@noble/hashes/hkdf.js'),
       },
       {
         find: '@noble/hashes/sha2',
-        replacement: path.resolve(__dirname, 'node_modules/@noble/hashes/sha2.js'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules/@noble/hashes/sha2.js'),
       },
       {
         find: '@noble/curves/utils',
-        replacement: path.resolve(__dirname, 'node_modules/@noble/curves/utils.js'),
+        replacement: path.resolve(import.meta.dirname, 'node_modules/@noble/curves/utils.js'),
       },
     ],
   },

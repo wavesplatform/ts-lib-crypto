@@ -1,0 +1,18 @@
+import { ml_dsa44, ml_dsa65, ml_dsa87 } from '@noble/post-quantum/ml-dsa.js'
+import { TBinaryIn } from './interface'
+import { _fromIn } from '../conversions/param'
+
+const algorithms = { 44: ml_dsa44, 65: ml_dsa65, 87: ml_dsa87 } as const
+export type TMlDsaLevel = keyof typeof algorithms
+
+export const mlDsaVerify = (level: TMlDsaLevel, publicKey: TBinaryIn, bytes: TBinaryIn, signature: TBinaryIn): boolean => {
+  try {
+    const algorithm = algorithms[level]
+    if (!algorithm) return false
+    return algorithm.verify(_fromIn(signature), _fromIn(bytes), _fromIn(publicKey))
+  } catch { return false }
+}
+
+export const mlDsa44Verify = (bytes: TBinaryIn, signature: TBinaryIn, publicKey: TBinaryIn): boolean => mlDsaVerify(44, publicKey, bytes, signature)
+export const mlDsa65Verify = (bytes: TBinaryIn, signature: TBinaryIn, publicKey: TBinaryIn): boolean => mlDsaVerify(65, publicKey, bytes, signature)
+export const mlDsa87Verify = (bytes: TBinaryIn, signature: TBinaryIn, publicKey: TBinaryIn): boolean => mlDsaVerify(87, publicKey, bytes, signature)
