@@ -18,6 +18,7 @@ The waves protocol is a set of rules named consensus by which nodes reach an agr
  - **[Signatures](#signatures)**
 	 - [signBytes](#signbytes)
 	 - [verifySignature](#verifySignature)
+	 - [ML-DSA](#ml-dsa)
 - **[Hashing](#hashing)**
 	 - [blake2b](#blake2b)
 	 - [keccak](#keccak)
@@ -257,6 +258,26 @@ const keys = keyPair(seed)
 const signature = signBytes(keys, bytes)
 verifySignature(keys.publicKey, bytes, signature) // true
 ```
+#### ML-DSA
+The library provides ML-DSA-44, ML-DSA-65, and ML-DSA-87 verification, compatible with the RIDE `mlDsa44Verify`, `mlDsa65Verify`, and `mlDsa87Verify` functions. Key generation and signing are provided by `@noble/post-quantum`; this library accepts the resulting raw byte arrays for verification. Install it directly when generating keys or signing:
+```sh
+npm install @noble/post-quantum
+```
+
+```ts
+import { ml_dsa44 } from '@noble/post-quantum/ml-dsa.js'
+import { mlDsa44Verify } from '@waves/ts-lib-crypto'
+
+// Supply a 32-byte seed to generate a reproducible key pair.
+const seed = Uint8Array.from({ length: ml_dsa44.lengths.seed! }, (_, i) => i)
+const { publicKey, secretKey } = ml_dsa44.keygen(seed)
+const message = new TextEncoder().encode('Waves ML-DSA example')
+const signature = ml_dsa44.sign(message, secretKey)
+
+mlDsa44Verify(message, signature, publicKey) // true
+```
+Use `ml_dsa65` with `mlDsa65Verify`, or `ml_dsa87` with `mlDsa87Verify` for the other parameter sets. ML-DSA uses a 32-byte key generation seed; it is distinct from this library's Waves seed and Ed25519 key APIs. See [examples/ml-dsa.ts](examples/ml-dsa.ts).
+
 ## Hashing
 There are three hashing algorithms available in **ts-lib-crypto**.
 #### blake2b
