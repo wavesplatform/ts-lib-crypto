@@ -167,6 +167,9 @@ export interface IWavesCrypto<TDesiredOut extends TBinaryOut = TBase58> {
   merkleVerify: (rootHash: Uint8Array, merkleProof: Uint8Array, leafData: Uint8Array) => boolean
 
   //ML-DSA (FIPS 204)
+  mlDsa44Sign: (secretKey: TBinaryIn, bytes: TBinaryIn) => TDesiredOut
+  mlDsa65Sign: (secretKey: TBinaryIn, bytes: TBinaryIn) => TDesiredOut
+  mlDsa87Sign: (secretKey: TBinaryIn, bytes: TBinaryIn) => TDesiredOut
   mlDsa44Verify: (bytes: TBinaryIn, signature: TBinaryIn, publicKey: TBinaryIn) => boolean
   mlDsa65Verify: (bytes: TBinaryIn, signature: TBinaryIn, publicKey: TBinaryIn) => boolean
   mlDsa87Verify: (bytes: TBinaryIn, signature: TBinaryIn, publicKey: TBinaryIn) => boolean

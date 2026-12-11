@@ -5,6 +5,10 @@ import { _fromIn } from '../conversions/param'
 const algorithms = { 44: ml_dsa44, 65: ml_dsa65, 87: ml_dsa87 } as const
 export type TMlDsaLevel = keyof typeof algorithms
 
+export const mlDsa44Sign = (secretKey: TBinaryIn, bytes: TBinaryIn) => algorithms[44].sign(_fromIn(bytes), _fromIn(secretKey))
+export const mlDsa65Sign = (secretKey: TBinaryIn, bytes: TBinaryIn) => algorithms[65].sign(_fromIn(bytes), _fromIn(secretKey))
+export const mlDsa87Sign = (secretKey: TBinaryIn, bytes: TBinaryIn) => algorithms[87].sign(_fromIn(bytes), _fromIn(secretKey))
+
 export const mlDsaVerify = (level: TMlDsaLevel, publicKey: TBinaryIn, bytes: TBinaryIn, signature: TBinaryIn): boolean => {
   try {
     const algorithm = algorithms[level]

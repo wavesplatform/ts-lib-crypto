@@ -259,24 +259,24 @@ const signature = signBytes(keys, bytes)
 verifySignature(keys.publicKey, bytes, signature) // true
 ```
 #### ML-DSA
-The library provides ML-DSA-44, ML-DSA-65, and ML-DSA-87 verification, compatible with the RIDE `mlDsa44Verify`, `mlDsa65Verify`, and `mlDsa87Verify` functions. Key generation and signing are provided by `@noble/post-quantum`; this library accepts the resulting raw byte arrays for verification. Install it directly when generating keys or signing:
+The library provides ML-DSA-44, ML-DSA-65, and ML-DSA-87 signing and verification, compatible with the corresponding Ride verification functions. The `mlDsa44Sign`, `mlDsa65Sign`, and `mlDsa87Sign` functions take the secret key first and return Base58 by default. Use `crypto({ output: 'Bytes' })` for raw signature bytes. Install `@noble/post-quantum` directly to generate key pairs:
 ```sh
 npm install @noble/post-quantum
 ```
 
 ```ts
 import { ml_dsa44 } from '@noble/post-quantum/ml-dsa.js'
-import { mlDsa44Verify } from '@waves/ts-lib-crypto'
+import { mlDsa44Sign, mlDsa44Verify } from '@waves/ts-lib-crypto'
 
 // Supply a 32-byte seed to generate a reproducible key pair.
 const seed = Uint8Array.from({ length: ml_dsa44.lengths.seed! }, (_, i) => i)
 const { publicKey, secretKey } = ml_dsa44.keygen(seed)
 const message = new TextEncoder().encode('Waves ML-DSA example')
-const signature = ml_dsa44.sign(message, secretKey)
+const signature = mlDsa44Sign(secretKey, message)
 
 mlDsa44Verify(message, signature, publicKey) // true
 ```
-Use `ml_dsa65` with `mlDsa65Verify`, or `ml_dsa87` with `mlDsa87Verify` for the other parameter sets. ML-DSA uses a 32-byte key generation seed; it is distinct from this library's Waves seed and Ed25519 key APIs. See [examples/ml-dsa.ts](examples/ml-dsa.ts).
+ML-DSA uses a separate 32-byte key generation seed. See [examples/ml-dsa.ts](examples/ml-dsa.ts).
 
 ## Hashing
 There are three hashing algorithms available in **ts-lib-crypto**.

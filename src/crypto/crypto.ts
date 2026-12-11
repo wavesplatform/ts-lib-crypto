@@ -18,7 +18,7 @@ import {verifyAddress, verifyPublicKey, verifySignature} from './verification'
 import {rsaKeyPair, rsaKeyPairSync, rsaSign, rsaVerify} from './rsa'
 import {decryptSeed, encryptSeed} from './seed-ecryption'
 import {merkleVerify} from './merkle-verify'
-import {mlDsa44Verify, mlDsa65Verify, mlDsa87Verify} from './ml-dsa'
+import {mlDsa44Sign, mlDsa65Sign, mlDsa87Sign, mlDsa44Verify, mlDsa65Verify, mlDsa87Verify} from './ml-dsa'
 import {blsKeyPair, blsPublicKey, blsSign, blsVerify} from "./bls";
 
 type TOutputTypesMap = {
@@ -105,6 +105,9 @@ export const crypto = <TOut extends TOutput = TDefaultOut, S extends TSeed | und
         merkleVerify,
         split,
         concat,
+        mlDsa44Sign: toOut(mlDsa44Sign),
+        mlDsa65Sign: toOut(mlDsa65Sign),
+        mlDsa87Sign: toOut(mlDsa87Sign),
         mlDsa44Verify,
         mlDsa65Verify,
         mlDsa87Verify,
