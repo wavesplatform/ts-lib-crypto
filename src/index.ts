@@ -51,6 +51,6 @@ export const {
   merkleVerify,
   split,
   concat,
-} = crypto({ output: 'Base58' })
+} = crypto()
 
 

@@ -1,5 +1,6 @@
 import { ml_dsa44, ml_dsa65, ml_dsa87 } from '@noble/post-quantum/ml-dsa.js'
 import { TBinaryIn } from './interface'
+import { base64Decode, base64Encode } from '../conversions/base-xx'
 import { _fromIn } from '../conversions/param'
 
 const algorithms = { 44: ml_dsa44, 65: ml_dsa65, 87: ml_dsa87 } as const
@@ -13,6 +14,13 @@ export const mlDsaVerify = (level: TMlDsaLevel, publicKey: TBinaryIn, bytes: TBi
   try {
     const algorithm = algorithms[level]
     if (!algorithm) return false
+    if (typeof signature === 'string' && signature.startsWith('base64:')) {
+      const encoded = signature.slice(7)
+      if (encoded.length !== Math.ceil(algorithm.lengths.signature! / 3) * 4) return false
+      signature = base64Decode(encoded)
+      // The decoder skips invalid characters, so require canonical Base64.
+      if (base64Encode(signature) !== encoded) return false
+    }
     return algorithm.verify(_fromIn(signature), _fromIn(bytes), _fromIn(publicKey))
   } catch { return false }
 }

@@ -259,7 +259,11 @@ const signature = signBytes(keys, bytes)
 verifySignature(keys.publicKey, bytes, signature) // true
 ```
 #### ML-DSA
-The library provides ML-DSA-44, ML-DSA-65, and ML-DSA-87 signing and verification, compatible with the corresponding Ride verification functions. The `mlDsa44Sign`, `mlDsa65Sign`, and `mlDsa87Sign` functions take the secret key first and return Base58 by default. Use `crypto({ output: 'Bytes' })` for raw signature bytes. Install `@noble/post-quantum` directly to generate key pairs:
+The library provides ML-DSA-44, ML-DSA-65, and ML-DSA-87 signing and verification, compatible with the corresponding Ride verification functions. The `mlDsa44Sign`, `mlDsa65Sign`, and `mlDsa87Sign` functions take the secret key first and return a `base64:`-prefixed signature by default. You can put this string directly in a transaction's `proofs` array.
+
+Use `crypto({ output: 'Bytes' })` for raw signature bytes or `crypto({ output: 'Base58' })` for Base58. The ML-DSA verification functions accept all three signature formats.
+
+Install `@noble/post-quantum` directly to generate key pairs.
 ```sh
 npm install @noble/post-quantum
 ```

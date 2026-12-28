@@ -53,6 +53,11 @@ export const crypto = <TOut extends TOutput = TDefaultOut, S extends TSeed | und
         }
     }
 
+    // ML-DSA proofs exceed the node's Base58 input limit.
+    const mlDsaOut = (sign: typeof mlDsa44Sign) => options?.output === undefined
+        ? (...args: Parameters<typeof sign>) => ('base64:' + base64Encode(sign(...args))) as TOutputTypesMap[TOut]
+        : toOut(sign)
+
     const toOutKey = <F extends Function>(f: F) => (...args: ArgsAll<F>): TKeyPair<TOutputTypesMap[TOut]> => {
         const r = f(...args) as TKeyPair
         return ((!options || options && options.output === 'Base58') ?
@@ -105,9 +110,9 @@ export const crypto = <TOut extends TOutput = TDefaultOut, S extends TSeed | und
         merkleVerify,
         split,
         concat,
-        mlDsa44Sign: toOut(mlDsa44Sign),
-        mlDsa65Sign: toOut(mlDsa65Sign),
-        mlDsa87Sign: toOut(mlDsa87Sign),
+        mlDsa44Sign: mlDsaOut(mlDsa44Sign),
+        mlDsa65Sign: mlDsaOut(mlDsa65Sign),
+        mlDsa87Sign: mlDsaOut(mlDsa87Sign),
         mlDsa44Verify,
         mlDsa65Verify,
         mlDsa87Verify,
