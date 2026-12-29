@@ -1,6 +1,6 @@
 {
   "name": "@waves/ts-lib-crypto",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "This library contains all algorithm implementations like signature verification and protocol entries like address used in Waves.",
   "keywords": [
     "waves",
@@ -43,7 +43,7 @@
     "@noble/post-quantum": "^0.7.1",
     "js-sha256": "^0.11.1",
     "js-sha3": "^0.9.3",
-    "node-forge": "^1.4.3"
+    "node-forge": "^1.6.0"
   },
   "devDependencies": {
     "@types/ncp": "^2.0.8",
